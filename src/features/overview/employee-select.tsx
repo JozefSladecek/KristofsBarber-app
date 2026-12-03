@@ -17,7 +17,7 @@ export function EmployeeSelect({ employees, selectedUserId }: { employees: Emplo
             params.set("employee", value);
         }
         const query = params.toString();
-        router.push(query ? `/overview?${query}` : "/overview");
+        router.push(query ? `/entry/overview?${query}` : "/entry/overview");
     }
 
     const labels: Record<string, string> = {

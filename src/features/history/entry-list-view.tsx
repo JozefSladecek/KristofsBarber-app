@@ -26,7 +26,7 @@ export function EntryListView({ entries }: { entries: Entry[] }) {
                     return (
                         <Link
                             key={entry.id}
-                            href={`/history/${entry.id}`}
+                            href={`/entry/${entry.id}`}
                             className={`hover:bg-secondary flex shrink-0 items-center justify-between px-4 py-3 transition-colors ${
                                 index !== entries.length - 1 ? "border-border border-b" : ""
                             }`}

@@ -2,19 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PenLine, History, LayoutGrid } from "lucide-react";
+import { PenLine, History, LayoutGrid, Package } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const navItems = [
-    { href: "/", label: "Zápis", icon: PenLine, visibleToAll: true },
-    { href: "/history", label: "História", icon: History, visibleToAll: true },
-    { href: "/overview", label: "Prehľad", icon: LayoutGrid, visibleToAll: false },
+const entryNavItems = [
+    { href: "/entry", label: "Zápis", icon: PenLine, visibleToAll: true },
+    { href: "/entry/history", label: "História", icon: History, visibleToAll: true },
+    { href: "/entry/overview", label: "Prehľad", icon: LayoutGrid, visibleToAll: false },
+];
+
+const salesNavItems = [
+    { href: "/sales", label: "Zápis", icon: PenLine, visibleToAll: true },
+    { href: "/sales/history", label: "História", icon: History, visibleToAll: true },
+    { href: "/sales/overview", label: "Prehľad", icon: LayoutGrid, visibleToAll: false },
+    { href: "/sales/catalog", label: "Katalóg", icon: Package, visibleToAll: false },
 ];
 
 export function BottomNav({ role }: { role: string | undefined }) {
     const pathname = usePathname();
     const isAdmin = role === "ADMIN" || role === "OWNER";
 
+    if (pathname === "/") {
+        return null;
+    }
+
+    const navItems = pathname.startsWith("/sales") ? salesNavItems : entryNavItems;
     const visibleItems = navItems.filter((item) => item.visibleToAll || isAdmin);
 
     return (
