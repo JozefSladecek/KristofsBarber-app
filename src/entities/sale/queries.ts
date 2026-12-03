@@ -53,5 +53,15 @@ export async function getSaleFormData(id: string, userId: string, role: string) 
         quantity: item.quantity,
     }));
 
-    return { date: sale.date, cartItems, paymentMethod: sale.paymentMethod, note: sale.note ?? "" };
+    // name of the sale's own employee, so an admin/owner editing someone else's sale can see whose it is
+    const owner = await db.user.findUnique({ where: { id: sale.userId }, select: { name: true } });
+
+    return {
+        date: sale.date,
+        cartItems,
+        paymentMethod: sale.paymentMethod,
+        note: sale.note ?? "",
+        ownerId: sale.userId,
+        ownerName: owner!.name,
+    };
 }

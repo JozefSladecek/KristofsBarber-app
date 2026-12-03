@@ -9,12 +9,14 @@ import { PaymentMethod } from "./payment-method";
 import { NoteField } from "./note-field";
 import { SaveBar } from "./save-bar";
 import { DeleteSaleButton } from "./delete-sale-button";
+import { EditBanner } from "./edit-banner";
 import { SaleProvider } from "./sale-context";
 
 export async function SalesEntryPage({ saleId }: { saleId?: string } = {}) {
     const products = await getProducts();
 
     let initial;
+    let otherOwnerName;
     if (saleId) {
         // edit mode: load the existing sale so the form opens pre-filled instead of empty
         const { user, error } = await requireSession();
@@ -26,12 +28,18 @@ export async function SalesEntryPage({ saleId }: { saleId?: string } = {}) {
         if (!initial) {
             notFound();
         }
+
+        // admin/owner editing an employee's sale sees whose sale it is
+        if (initial.ownerId !== user.id) {
+            otherOwnerName = initial.ownerName;
+        }
     }
 
     return (
         <SaleProvider initial={initial}>
             <div className="flex flex-col">
                 <div className="flex flex-col gap-6 p-4">
+                    {saleId && <EditBanner ownerName={otherOwnerName} />}
                     <DateField />
                     <Catalog products={products} />
                     <Cart />
