@@ -15,8 +15,23 @@ export function getSales(userId: string, month?: Date) {
                 lt: startOfNextMonth,
             },
         },
-        include: { items: true },
+        include: { items: { include: { product: { select: { category: true } } } } },
         orderBy: { date: "desc" },
+    });
+}
+
+export function getAllSales(month?: Date) {
+    const { startOfMonth, startOfNextMonth } = getMonthRange(month);
+
+    return db.sale.findMany({
+        where: {
+            date: { gte: startOfMonth, lt: startOfNextMonth },
+            user: { role: { in: ["EMPLOYEE", "OWNER"] } },
+        },
+        include: {
+            items: { include: { product: { select: { category: true } } } },
+            user: { select: { id: true, name: true, role: true } },
+        },
     });
 }
 
@@ -38,5 +53,15 @@ export async function getSaleFormData(id: string, userId: string, role: string) 
         quantity: item.quantity,
     }));
 
-    return { date: sale.date, cartItems, paymentMethod: sale.paymentMethod, note: sale.note ?? "" };
+    // name of the sale's own employee, so an admin/owner editing someone else's sale can see whose it is
+    const owner = await db.user.findUnique({ where: { id: sale.userId }, select: { name: true } });
+
+    return {
+        date: sale.date,
+        cartItems,
+        paymentMethod: sale.paymentMethod,
+        note: sale.note ?? "",
+        ownerId: sale.userId,
+        ownerName: owner!.name,
+    };
 }
