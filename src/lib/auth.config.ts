@@ -14,8 +14,8 @@ export const authConfig = {
         authorized({ auth, request: { nextUrl } }: any) {
             const isLoggedIn = !!auth?.user;
             const isLoginPage = nextUrl.pathname === "/login";
-            const isOverviewPage = nextUrl.pathname.startsWith("/overview");
-            const isCatalogPage = nextUrl.pathname.startsWith("/catalog");
+            const isOverviewPage = nextUrl.pathname.startsWith("/entry/overview");
+            const isCatalogPage = nextUrl.pathname.startsWith("/sales/catalog");
             // todo overview page for prodcuts is laso forbidden for non-admin/owner
             const isAdmin = isAdminOrOwner(auth?.user?.role);
 

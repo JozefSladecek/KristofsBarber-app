@@ -33,7 +33,7 @@ export async function updateProduct(productId: string, data: ProductInput): Prom
         return { success: false, error: "Nepodarilo sa uložiť zmeny, skús to znova" };
     }
 
-    revalidatePath("/catalog");
+    revalidatePath("/sales/catalog");
     return { success: true };
 }
 
@@ -56,7 +56,7 @@ export async function createProduct(data: ProductInput): Promise<ActionResult> {
         return { success: false, error: "Nepodarilo sa vytvoriť položku, skús to znova" };
     }
 
-    revalidatePath("/catalog");
+    revalidatePath("/sales/catalog");
     return { success: true };
 }
 
@@ -76,7 +76,7 @@ export async function restockProduct(data: RestockInput): Promise<ActionResult> 
         return { success: false, error: "Nepodarilo sa uložiť stav, skús to znova" };
     }
 
-    revalidatePath("/catalog");
+    revalidatePath("/sales/catalog");
     return { success: true };
 }
 
@@ -96,7 +96,7 @@ export async function retireProduct(data: ProductIdInput): Promise<ActionResult>
         return { success: false, error: "Nepodarilo sa vyradiť položku, skús to znova" };
     }
 
-    revalidatePath("/catalog");
+    revalidatePath("/sales/catalog");
     return { success: true };
 }
 
@@ -116,6 +116,6 @@ export async function restoreProduct(data: ProductIdInput): Promise<ActionResult
         return { success: false, error: "Nepodarilo sa vrátiť položku do predaja, skús to znova" };
     }
 
-    revalidatePath("/catalog");
+    revalidatePath("/sales/catalog");
     return { success: true };
 }

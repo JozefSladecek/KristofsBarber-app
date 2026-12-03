@@ -82,7 +82,7 @@ export function EntryForm({ entryId, initialData }: EntryFormProps) {
                     return;
                 }
                 toast.success("Záznam bol upravený");
-                router.push("/history");
+                router.push("/entry/history");
             } else {
                 const result = await saveEntry(validation.data);
                 if (!result.success) {
@@ -113,7 +113,7 @@ export function EntryForm({ entryId, initialData }: EntryFormProps) {
         try {
             await deleteEntry(entryId);
             toast.success("Záznam bol zmazaný");
-            router.push("/history");
+            router.push("/entry/history");
         } catch (error) {
             toast.error("Nepodarilo sa zmazať záznam");
         } finally {
@@ -122,7 +122,7 @@ export function EntryForm({ entryId, initialData }: EntryFormProps) {
     }
 
     function handleCancel() {
-        router.push("/history");
+        router.push("/entry/history");
     }
 
     return (

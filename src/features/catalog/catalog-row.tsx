@@ -8,7 +8,7 @@ export function CatalogRow({ product }: { product: Product }) {
 
     return (
         <Link
-            href={`/catalog/${product.id}`}
+            href={`/sales/catalog/${product.id}`}
             className="flex min-h-13 w-full items-center gap-3 px-3 hover:bg-muted"
         >
             <span className="flex flex-1 flex-col gap-0.5 min-w-0">

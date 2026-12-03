@@ -67,7 +67,7 @@ export function ProductForm({ product }: { product?: Product }) {
             }
 
             toast.success(isEditMode ? "Zmeny boli uložené" : "Položka bola vytvorená");
-            router.push("/catalog");
+            router.push("/sales/catalog");
         } catch (error) {
             toast.error(error instanceof Error ? error.message : "Nepodarilo sa uložiť, skús to znova");
         } finally {
@@ -91,7 +91,7 @@ export function ProductForm({ product }: { product?: Product }) {
             }
 
             toast.success(product.active ? "Položka bola vyradená" : "Položka bola vrátená do predaja");
-            router.push("/catalog");
+            router.push("/sales/catalog");
         } catch (error) {
             toast.error(error instanceof Error ? error.message : "Nepodarilo sa uložiť, skús to znova");
         } finally {
@@ -107,7 +107,7 @@ export function ProductForm({ product }: { product?: Product }) {
                     size="sm"
                     className="text-muted-foreground"
                     nativeButton={false}
-                    render={<Link href="/catalog" />}
+                    render={<Link href="/sales/catalog" />}
                 >
                     <ChevronLeft className="h-4 w-4" />
                     Katalóg

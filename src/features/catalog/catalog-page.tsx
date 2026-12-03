@@ -18,7 +18,7 @@ export async function CatalogPage() {
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input placeholder="Hľadať položku" className="h-10 bg-card pl-9" />
                 </div>
-                <Button nativeButton={false} render={<Link href="/catalog/new" />}>
+                <Button nativeButton={false} render={<Link href="/sales/catalog/new" />}>
                     <Plus className="h-4 w-4" />
                     Pridať
                 </Button>

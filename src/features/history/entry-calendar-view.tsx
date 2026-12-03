@@ -38,7 +38,7 @@ export function EntryCalendarView({ entries, month }: { entries: Entry[]; month:
                         return (
                             <Link
                                 key={day.toISOString()}
-                                href={`/history/${entry.id}`}
+                                href={`/entry/${entry.id}`}
                                 className={`${CELL_CLASS} bg-primary/40 text-foreground hover:bg-primary/30 font-semibold transition-colors`}
                             >
                                 {entry.note && (

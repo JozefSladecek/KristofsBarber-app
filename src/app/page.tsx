@@ -1,10 +1,5 @@
-import { auth } from "@/lib/auth";
-import { EntryForm } from "@/features/entry/entry-form";
+import { HubPage } from "@/features/hub/hub-page";
 
-export default async function Home() {
-    return (
-        <div className="flex flex-col flex-1 bg-background">
-            <EntryForm />
-        </div>
-    );
+export default function Page() {
+    return <HubPage />;
 }

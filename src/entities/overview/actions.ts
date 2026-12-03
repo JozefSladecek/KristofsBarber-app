@@ -15,7 +15,7 @@ export async function markPayoutPaid(userId: string, month: Date, outstanding: n
         create: { userId, month, amount: outstanding },
         update: { amount: { increment: outstanding } }, // increment the amount to return if the record already exists
     });
-    revalidatePath("/overview");
+    revalidatePath("/entry/overview");
     return { success: true };
 }
 
@@ -24,6 +24,6 @@ export async function unmarkPayout(id: string): Promise<ActionResult> {
     if (authError) return authError;
 
     await db.envelopePayout.delete({ where: { id } });
-    revalidatePath("/overview");
+    revalidatePath("/entry/overview");
     return { success: true };
 }

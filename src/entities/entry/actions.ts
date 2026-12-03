@@ -38,8 +38,8 @@ export async function saveEntry(data: SaveEntryInput): Promise<ActionResult> {
 
     try {
         await db.entry.create({ data: { ...data, userId } });
-        revalidatePath("/history");
-        revalidatePath("/overview");
+        revalidatePath("/entry/history");
+        revalidatePath("/entry/overview");
         return { success: true };
     } catch (error: any) {
         if (error.code === "P2002") {
@@ -65,8 +65,8 @@ export async function updateEntry(id: string, data: UpdateEntryInput): Promise<A
             where: isAdmin ? { id } : { id, userId },
             data,
         });
-        revalidatePath("/history");
-        revalidatePath("/overview");
+        revalidatePath("/entry/history");
+        revalidatePath("/entry/overview");
         return { success: true };
     } catch (error: any) {
         if (error.code === "P2002") {
@@ -85,6 +85,6 @@ export async function deleteEntry(id: string) {
     await db.entry.deleteMany({
         where: isAdmin ? { id } : { id, userId },
     });
-    revalidatePath("/history");
-    revalidatePath("/overview");
+    revalidatePath("/entry/history");
+    revalidatePath("/entry/overview");
 }
