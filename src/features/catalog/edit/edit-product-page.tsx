@@ -10,7 +10,7 @@ export async function EditProductPage({ id }: { id: string }) {
     }
 
     return (
-        <div className="flex flex-col gap-4 p-4">
+        <div className="flex h-full min-h-0 flex-1 flex-col">
             <ProductForm product={product} />
         </div>
     );

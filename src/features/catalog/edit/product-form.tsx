@@ -100,42 +100,50 @@ export function ProductForm({ product }: { product?: Product }) {
     }
 
     return (
-        <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-2">
-                <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-muted-foreground"
-                    nativeButton={false}
-                    render={<Link href="/sales/catalog" />}
-                >
-                    <ChevronLeft className="h-4 w-4" />
-                    Katalóg
-                </Button>
-                <span className="text-xs font-semibold uppercase tracking-wide text-foreground">
-                    {isEditMode ? "Upraviť položku" : "Nová položka"}
-                </span>
-            </div>
+        <div className="flex flex-col">
+            <div className="flex flex-col gap-6 p-4">
+                <div className="flex items-center justify-between gap-2">
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        className="text-muted-foreground"
+                        nativeButton={false}
+                        render={<Link href="/sales/catalog" />}
+                    >
+                        <ChevronLeft className="h-4 w-4" />
+                        Katalóg
+                    </Button>
+                    <span className="text-xs font-semibold uppercase tracking-wide text-foreground">
+                        {isEditMode ? "Upraviť položku" : "Nová položka"}
+                    </span>
+                </div>
 
-            <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="name">Názov</Label>
+                    <Label htmlFor="name" className="text-xs font-normal uppercase tracking-wide text-muted-foreground">
+                        Názov
+                    </Label>
                     <Input
                         id="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className={`h-9 text-lg ${errors.name ? "border-destructive" : ""}`}
+                        placeholder="Napr. Reuzel pomáda 113 g"
+                        className={`h-10 bg-card text-lg ${errors.name ? "border-destructive" : "border-border"}`}
                     />
                     {errors.name && <span className="text-xs text-destructive">{errors.name}</span>}
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <Label>Kategória</Label>
+                    <Label className="text-xs font-normal uppercase tracking-wide text-muted-foreground">
+                        Kategória
+                    </Label>
                     <div className="grid grid-cols-2 gap-2">
                         {CATEGORIES.map((cat) => (
                             <Button
                                 key={cat}
+                                size="lg"
                                 variant={category === cat ? "default" : "outline"}
+                                className="h-10 text-base"
                                 onClick={() => setCategory(cat)}
                             >
                                 {CATEGORY_LABELS[cat]}
@@ -145,10 +153,12 @@ export function ProductForm({ product }: { product?: Product }) {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="price">Cena (€)</Label>
+                    <Label htmlFor="price" className="text-xs font-normal uppercase tracking-wide text-muted-foreground">
+                        Cena (€)
+                    </Label>
                     <div
-                        className={`flex h-9 items-center rounded-lg border bg-background px-3 ${
-                            errors.price ? "border-destructive" : "border-border"
+                        className={`flex h-10 items-center rounded-lg border bg-card px-3 ${
+                            errors.price ? "border-destructive ring-3 ring-destructive/20" : "border-border"
                         }`}
                     >
                         <Input
@@ -156,9 +166,10 @@ export function ProductForm({ product }: { product?: Product }) {
                             inputMode="decimal"
                             value={price}
                             onChange={(e) => setPrice(e.target.value)}
+                            placeholder="0"
                             className="h-full border-0 bg-transparent p-0 text-lg shadow-none focus-visible:ring-0"
                         />
-                        <span className="text-muted-foreground">€</span>
+                        <span className="font-semibold text-primary">€</span>
                     </div>
                     {errors.price ? (
                         <span className="text-xs text-destructive">{errors.price}</span>
@@ -171,10 +182,15 @@ export function ProductForm({ product }: { product?: Product }) {
 
                 <div className="grid grid-cols-2 gap-3">
                     <div className="flex flex-col gap-1.5">
-                        <Label htmlFor="stock">Zostatok</Label>
+                        <Label
+                            htmlFor="stock"
+                            className="text-xs font-normal uppercase tracking-wide text-muted-foreground"
+                        >
+                            Zostatok
+                        </Label>
                         <div
-                            className={`flex h-9 items-center rounded-lg border bg-background px-3 ${
-                                errors.stock ? "border-destructive" : "border-border"
+                            className={`flex h-10 items-center rounded-lg border bg-card px-3 ${
+                                errors.stock ? "border-destructive ring-3 ring-destructive/20" : "border-border"
                             }`}
                         >
                             <Input
@@ -182,18 +198,24 @@ export function ProductForm({ product }: { product?: Product }) {
                                 inputMode="numeric"
                                 value={stock}
                                 onChange={(e) => setStock(e.target.value)}
+                                placeholder="0"
                                 className="h-full border-0 bg-transparent p-0 text-lg shadow-none focus-visible:ring-0"
                             />
                             <span className="text-muted-foreground">ks</span>
                         </div>
                     </div>
                     <div className="flex flex-col gap-1.5">
-                        <Label htmlFor="threshold" className="truncate">
+                        <Label
+                            htmlFor="threshold"
+                            className="truncate text-xs font-normal uppercase tracking-wide text-muted-foreground"
+                        >
                             Hranica „dochádza“
                         </Label>
                         <div
-                            className={`flex h-9 items-center rounded-lg border bg-background px-3 ${
-                                errors.lowStockThreshold ? "border-destructive" : "border-border"
+                            className={`flex h-10 items-center rounded-lg border bg-card px-3 ${
+                                errors.lowStockThreshold
+                                    ? "border-destructive ring-3 ring-destructive/20"
+                                    : "border-border"
                             }`}
                         >
                             <Input
@@ -209,7 +231,7 @@ export function ProductForm({ product }: { product?: Product }) {
                 </div>
 
                 {isEditMode && (
-                    <div className="flex flex-col items-center gap-2 border-t border-border pt-6">
+                    <div className="flex flex-col gap-2 border-t border-border pt-6">
                         <Button
                             variant="outline"
                             size="lg"
@@ -229,18 +251,26 @@ export function ProductForm({ product }: { product?: Product }) {
                                 </>
                             )}
                         </Button>
-                        <p className="text-center text-xs text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                             {product.active
                                 ? "Skryje sa z výberu v Zápise, staré nákupy ostanú. Dá sa vrátiť."
                                 : "Položka sa znova zobrazí v Zápise."}
                         </p>
                     </div>
                 )}
+                </div>
             </div>
 
-            <Button size="lg" onClick={handleSave} disabled={isSaving} className="w-full text-base font-bold uppercase tracking-wide">
-                {isEditMode ? "Uložiť zmeny" : "Uložiť položku"}
-            </Button>
+            <div className="sticky bottom-0 mt-2 border-t border-border bg-background px-4 py-3">
+                <Button
+                    size="lg"
+                    onClick={handleSave}
+                    disabled={isSaving}
+                    className="w-full text-base font-bold uppercase tracking-wide"
+                >
+                    {isEditMode ? "Uložiť zmeny" : "Uložiť položku"}
+                </Button>
+            </div>
         </div>
     );
 }
