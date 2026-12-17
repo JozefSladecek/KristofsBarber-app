@@ -12,8 +12,17 @@ export function CatalogRow({
     onAdd: () => void;
     onDecrement: () => void;
 }) {
+    const inCart = quantity > 0;
+
     return (
-        <div className="flex min-h-12 w-full items-center gap-3 px-3">
+        <button
+            type="button"
+            onClick={onAdd}
+            aria-label={inCart ? `Pridať ${product.name}, v nákupe ${quantity} ks` : `Pridať ${product.name}`}
+            className={`flex min-h-12 w-full items-center gap-3 px-3 text-left hover:bg-muted active:bg-secondary ${
+                inCart ? "bg-primary/10" : ""
+            }`}
+        >
             <span className="flex flex-1 flex-col gap-0.5 min-w-0">
                 <span className="truncate">{product.name}</span>
                 {product.stock === 0 && (
@@ -25,25 +34,29 @@ export function CatalogRow({
             <span className="shrink-0 tabular-nums">
                 {product.price.toLocaleString("sk-SK", { minimumFractionDigits: 2 })} €
             </span>
-            {quantity > 0 && (
-                <>
-                    <button
-                        onClick={onDecrement}
-                        aria-label={`Ubrať ${product.name}`}
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted"
-                    >
-                        <Minus className="h-4 w-4" />
-                    </button>
-                    <span className="min-w-4 shrink-0 text-center tabular-nums">{quantity}</span>
-                </>
+            {inCart && (
+                <span
+                    role="button"
+                    tabIndex={0}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onDecrement();
+                    }}
+                    aria-label={`Ubrať ${product.name}`}
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-primary text-primary hover:bg-primary/10"
+                >
+                    <Minus className="h-4 w-4" />
+                </span>
             )}
-            <button
-                onClick={onAdd}
-                aria-label={`Pridať ${product.name}`}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted"
-            >
-                <Plus className="h-4 w-4" />
-            </button>
-        </div>
+            {inCart ? (
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary font-bold tabular-nums text-primary-foreground">
+                    {quantity}
+                </span>
+            ) : (
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground">
+                    <Plus className="h-4 w-4" />
+                </span>
+            )}
+        </button>
     );
 }
