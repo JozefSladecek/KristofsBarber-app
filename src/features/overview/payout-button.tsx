@@ -22,6 +22,9 @@ export function PayoutButton({
 
     const isSettled = payout !== null && toReturn <= 0;
 
+    if (payout === null && toReturn <= 0) return null;
+    // if the payout is null and toReturn is less than or equal to 0, we don't need to show the button
+
     async function handleToggle() {
         setIsSaving(true);
         try {
