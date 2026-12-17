@@ -1,15 +1,18 @@
 "use client";
 
+import { useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import type { Product } from "@/generated/prisma/client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CATEGORY_LABELS, CATEGORIES } from "@/entities/product";
+import { CATEGORY_LABELS, CATEGORIES, matchesSearch } from "@/entities/product";
 import { useSale } from "./sale-context";
 import { CatalogRow } from "./catalog-row";
 
 export function Catalog({ products }: { products: Product[] }) {
     const { cartItems, addItem, decrementItem } = useSale();
+    const [query, setQuery] = useState("");
+    const hasResults = products.some((product) => matchesSearch(product, query));
 
     return (
         <div className="flex flex-col gap-2">
@@ -20,6 +23,8 @@ export function Catalog({ products }: { products: Product[] }) {
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                     id="catalog-search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
                     placeholder="Hľadať produkt alebo nápoj"
                     className="bg-card border-border pl-9"
                 />
@@ -27,7 +32,9 @@ export function Catalog({ products }: { products: Product[] }) {
 
             <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
                 {CATEGORIES.map((category) => {
-                    const items = products.filter((product) => product.category === category);
+                    const items = products.filter(
+                        (product) => product.category === category && matchesSearch(product, query),
+                    );
                     if (items.length === 0) return null;
 
                     return (
@@ -57,6 +64,9 @@ export function Catalog({ products }: { products: Product[] }) {
                         </details>
                     );
                 })}
+                {!hasResults && (
+                    <p className="p-3 text-sm text-muted-foreground">Nič sa nenašlo. Skús iný názov.</p>
+                )}
             </div>
         </div>
     );
