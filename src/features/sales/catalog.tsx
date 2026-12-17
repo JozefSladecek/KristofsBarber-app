@@ -37,13 +37,22 @@ export function Catalog({ products }: { products: Product[] }) {
                     );
                     if (items.length === 0) return null;
 
+                    const inCartCount = cartItems
+                        .filter((item) => item.product.category === category)
+                        .reduce((sum, item) => sum + item.quantity, 0);
+
                     return (
-                        <details key={category} className="border-border [&+details]:border-t">
-                            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3 hover:bg-muted">
+                        <details key={category} className="group border-border [&+details]:border-t">
+                            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3 hover:bg-muted group-open:border-b group-open:border-border [&::-webkit-details-marker]:hidden">
                                 <span className="flex-1 text-xs font-semibold uppercase tracking-wide text-primary">
                                     {CATEGORY_LABELS[category]} · {items.length}
                                 </span>
-                                <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                                {inCartCount > 0 && (
+                                    <span className="rounded-md bg-primary/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-primary">
+                                        {inCartCount} v nákupe
+                                    </span>
+                                )}
+                                <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" />
                             </summary>
                             <ul className="divide-y divide-border border-t border-border bg-background">
                                 {items.map((product) => {
