@@ -3,7 +3,7 @@ import logo from "@/app/icon.png";
 
 export function LoadingOverlay() {
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-xs [animation:loading-in_200ms_ease-out_200ms_both]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-xs animate-[loading-in_300ms_ease-out_500ms_both]">
             <Image
                 src={logo}
                 alt="Načítavanie"
