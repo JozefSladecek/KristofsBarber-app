@@ -15,7 +15,7 @@ function formatEur(value: number) {
     return `${value.toLocaleString("sk-SK", { minimumFractionDigits: 2 })} €`;
 }
 
-export function SalesByEmployeeList({ employees }: { employees: Employee[] }) {
+export function SalesByEmployeeList({ employees, month }: { employees: Employee[]; month: string }) {
     return (
         <section className="flex flex-col gap-2">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -25,7 +25,7 @@ export function SalesByEmployeeList({ employees }: { employees: Employee[] }) {
                 {employees.map((employee) => (
                     <li key={employee.userId}>
                         <Link
-                            href={`/sales/overview/${employee.userId}`}
+                            href={`/sales/overview/${employee.userId}?month=${month}`}
                             className="flex min-h-14 items-center gap-3 px-3 py-2 hover:bg-muted"
                         >
                             <span className="flex flex-1 flex-col gap-0.5 min-w-0">

@@ -1,3 +1,4 @@
+import { format } from "date-fns";
 import { notFound } from "next/navigation";
 import { requireAdminOrOwner } from "@/lib/auth";
 import { getAllSales } from "@/entities/sale/server";
@@ -25,7 +26,7 @@ export async function SalesOverviewPage({ month }: { month?: string }) {
             ) : (
                 <>
                     <SalesOverviewSummary summary={summarizeOverview(sales).totalSummary} />
-                    <SalesByEmployeeList employees={summarizeByEmployee(sales)} />
+                    <SalesByEmployeeList employees={summarizeByEmployee(sales)} month={format(currentMonth, "yyyy-MM")} />
                     <SalesByItemList categories={summarizeByItem(sales)} />
                 </>
             )}

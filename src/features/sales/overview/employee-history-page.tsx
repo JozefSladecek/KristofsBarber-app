@@ -1,3 +1,4 @@
+import { format } from "date-fns";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
@@ -29,7 +30,7 @@ export async function EmployeeHistoryPage({ userId, month }: { userId: string; m
         <div className="flex h-full min-h-0 flex-col gap-4 p-4">
             <div className="flex items-center justify-between gap-2">
                 <Link
-                    href="/sales/overview"
+                    href={`/sales/overview?month=${format(currentMonth, "yyyy-MM")}`}
                     className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
                 >
                     <ChevronLeft className="h-4 w-4" />
