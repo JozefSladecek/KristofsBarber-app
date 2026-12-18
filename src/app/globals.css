@@ -142,3 +142,11 @@
     -moz-appearance: textfield;
   }
 }
+@keyframes loading-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
