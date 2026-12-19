@@ -18,23 +18,23 @@ export async function getOverviewData(month?: Date) {
 
     const totalSummary = summarizeEntries(entries); // for all employees combined for the month
 
-    const byEmployeeMap = new Map<string, { name: string; total: number; toReturn: number }>();
+    const entriesByEmployee = new Map<string, { name: string; entries: typeof entries }>();
     for (const entry of entries) {
-        const current = byEmployeeMap.get(entry.user.id) ?? { name: entry.user.name, total: 0, toReturn: 0 };
-        current.total += entry.cash + entry.card;
-        current.toReturn += (entry.envelopeCash ?? entry.cash) - entry.cash;
-        byEmployeeMap.set(entry.user.id, current);
+        const current = entriesByEmployee.get(entry.user.id) ?? { name: entry.user.name, entries: [] };
+        current.entries.push(entry);
+        entriesByEmployee.set(entry.user.id, current);
     }
 
     const payouts = await db.envelopePayout.findMany({ where: { month: startOfMonth } });
     const payoutByUserId = new Map(payouts.map((payout) => [payout.userId, payout]));
     const totalPaidOut = payouts.reduce((sum, payout) => sum + payout.amount, 0); // all employees payouts for the month
 
-    const byEmployee = Array.from(byEmployeeMap.entries()).map(([userId, data]) => {
+    const byEmployee = Array.from(entriesByEmployee.entries()).map(([userId, { name, entries }]) => {
+        const { total, toReturn } = summarizeEntries(entries);
         const payout = payoutByUserId.get(userId) ?? null;
         return {
             userId,
-            ...applyPaidOut(data, payout?.amount ?? 0),
+            ...applyPaidOut({ name, total, toReturn }, payout?.amount ?? 0),
             payout,
         };
     });
@@ -52,6 +52,15 @@ export async function getPayoutAmount(userId: string, month?: Date) {
         where: { userId_month: { userId, month: startOfMonth } },
     });
     return payout?.amount ?? 0;
+}
+
+// Envelope money owed to the employee for the month, before payouts are subtracted.
+export async function getEnvelopeToReturn(userId: string, month?: Date) {
+    const { startOfMonth, startOfNextMonth } = getMonthRange(month);
+    const entries = await db.entry.findMany({
+        where: { userId, date: { gte: startOfMonth, lt: startOfNextMonth } },
+    });
+    return summarizeEntries(entries).toReturn;
 }
 
 export function getEmployeeEntries(userId: string) {
