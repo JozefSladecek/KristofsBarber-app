@@ -30,7 +30,7 @@ export function PayoutButton({
         try {
             const result = isSettled
                 ? await unmarkPayout(payout!.id)
-                : await markPayoutPaid(userId, month, toReturn);
+                : await markPayoutPaid(userId, month);
 
             if (!result.success) {
                 toast.error(result.error);

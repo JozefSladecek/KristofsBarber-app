@@ -27,7 +27,7 @@ export function SalesByItemList({ categories }: { categories: ItemCategory[] }) 
                             <span className="min-w-16 text-right font-bold">{formatEur(category.total)}</span>
                             <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
                         </summary>
-                        <ul className="divide-y divide-border border-t border-border">
+                        <ul className="divide-y divide-border border-t border-border bg-background">
                             {category.items.map((item) => (
                                 <li
                                     key={item.productName}
